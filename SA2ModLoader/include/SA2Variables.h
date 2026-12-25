@@ -616,7 +616,7 @@ DataPointer(char*, DemoStringSuffix, 0x194086C);
 DataPointer(NJS_TEXLIST *, LastTexList, 0x1942070);
 DataPointer(LevelHeader *, CurrentLevelHeader, 0x19420FC);
 DataPointer(int, MiniEventID, 0x1945718);
-DataPointer(int, MobileColList_Count, 0x19459D4); // The number of object dynamic collision entries.
+DataPointer(Sint16, MobileColList_Count, 0x19459D4); // The number of object dynamic collision entries.
 DataPointer(LandTable *, CurrentLandTable, 0x19459DC);
 DataPointer(Uint16, LandDisplayEntries_Count, 0x1945A00); // The number of LandDisplayEntries.
 DataPointer(ObjectMaster *, LandManagerPtr, 0x1945A04);
@@ -895,7 +895,7 @@ DataPointer(Angle, GravityAngle_X, 0x1DE949C);
 DataPointer(NJS_VECTOR, Gravity, 0x1DE94A0);
 DataPointer(signed int, GravityAngle_Z, 0x1DE94AC);
 DataPointer(int, ArbitraryGravityAngle_Z, 0x1DE94B0);
-DataArray(bool, EnemySwitchStates, 0x1DE94C0, 255);
+DataArray(Uint8, EnemySwitchStates, 0x1DE94C0, 256); // Enemy counts indexed by EnemyData::itemid.
 DataPointer(int, Pose2PStart_Frames_SkyRailMetalHarbor, 0x1DE95C0);
 DataPointer(int, Pose2PStart_PlayerNum_dupe, 0x1DE95C4);
 DataPointer(int, Pose2PStart_Frames, 0x1DE95C8);
@@ -937,7 +937,7 @@ DataPointer(char, EggmanMysticMelodyGot, 0x1DEB318);
 DataPointer(char, RougePickNailsGot, 0x1DEB319);
 DataPointer(char, RougeTreasureScopeGot, 0x1DEB31A);
 DataPointer(char, RougeIronBootsGot, 0x1DEB31B);
-DataPointer(__int16, RougeMysticMelodyGot, 0x1DEB31C);
+DataPointer(char, RougeMysticMelodyGot, 0x1DEB31C);
 DataPointer(int, FrameIncrement, 0x1DEB50C);
 DataPointer(NJD_FLAG, _constant_attr_or_, 0x1DEB6A0); // Backup for nj_constant_attr_or_, see SaveConstantAttr and LoadConstantAttr
 DataPointer(NJD_CONTROL_3D, _control_3d_flag_, 0x1DEB6A4); // Backup for nj_control_3d_flag_, see SaveControl3D and LoadControl3D

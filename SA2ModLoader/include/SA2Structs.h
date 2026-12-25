@@ -1942,7 +1942,6 @@ struct EnemyMotionData
 	NJS_ACTION* prev_actptr;
 	Float prev_nframe;
 	Float prev_start_frame;
-	int unk30;
 };
 
 // Main enemy data, allocated with EnemyInitialize
@@ -1962,7 +1961,7 @@ struct EnemyData
 	int unk3C;
 	int unk40;
 	Sint8 pnum; // To store player ID when needed
-	Sint8 itemid; // Switch or emerald ID
+	Uint8 itemid; // Switch or emerald ID
 	Sint8 unk46[2];
 	__int16 unk48[2];
 	Sint16 flag; // see E_FLAG enum
