@@ -147,7 +147,6 @@ ObjectFunc(DeathZoneObject, 0x46AD50);
 ObjectFunc(BreathCounterP_DispDelay1, 0x46BA80);
 ObjectFunc(BreathCounterP_Dest, 0x46BC40);
 ObjectFunc(BreathCounterP, 0x46BC60);
-ThiscallFunctionPointer(void, DoNextAction, (int playerNum, char action, int unknown), 0x46BFF0);
 ObjectFunc(PlayerSpeedUp_Main, 0x46DF80);
 ObjectFunc(PlayerSpeedUp_Delete, 0x46DFC0);
 ObjectFunc(PlayerSpeedUp, 0x46E000);
@@ -2402,6 +2401,21 @@ static inline void KillPlayer(int playerNum)
 	{
 		mov ebx, [playerNum]
 		call KillPlayerPtr
+	}
+}
+
+// void __usercall(int playerNum@<ecx>, char action, int animationID)
+static const void* const DoNextActionPtr = (void*)0x46BFF0;
+static inline void DoNextAction(int playerNum, char action, int animationID)
+{
+	__asm
+	{
+		movzx eax, [action]
+		push [animationID]
+		push eax
+		mov ecx, [playerNum]
+		call DoNextActionPtr
+		add esp, 8
 	}
 }
 

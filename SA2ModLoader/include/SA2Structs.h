@@ -803,7 +803,7 @@ struct CharObj2Base
 	__int16 ConfuseTime;
 	char gap1C[8];
 	int Upgrades;
-	float field_28;
+	int NextActionAnimationID;
 	Angle TiltAngle;
 	float PathDist;
 	float Up;
@@ -851,7 +851,7 @@ struct playerwk
 	__int16 ConfuseTime;
 	char gap1C[8];
 	int Upgrades;
-	float field_28;
+	int NextActionAnimationID;
 	Angle TiltAngle;
 	float PathDist;
 	float Up;
