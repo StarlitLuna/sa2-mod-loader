@@ -908,18 +908,18 @@ struct _OBJ_EDITENTRY
 
 struct CollisionHitInfo
 {
-	__int8 my_num;
-	__int8 hit_num;
+	Sint8 my_num;
+	Sint8 hit_num;
 	unsigned __int16 flag;
-	EntityData1* hit_entity;
+	ObjectMaster* hit_object;
 };
 
 struct c_colli_hit_info
 {
-	char my_num;
-	char hit_num;
+	Sint8 my_num;
+	Sint8 hit_num;
 	unsigned __int16 flag;
-	taskwk* hit_twp;
+	task* hit_task;
 };
 
 struct CollisionInfo
@@ -930,12 +930,12 @@ struct CollisionInfo
 	unsigned __int16 Count;
 	float Range;
 	CollisionData* CollisionArray;
-	CollisionHitInfo CollisionHits[16]; // the first 16 entities that collide with this
+	CollisionHitInfo CollisionHits[16]; // the first 16 entities that collide with this, -1 marks an unused entry.
 	NJS_POINT3 Normal;
 	ObjectMaster* Object;
 	__int16 my_num;
 	__int16 hit_num;
-	CollisionInfo* CollidingObject; // the first colliding object
+	CollisionInfo* CollidingObject; // last accepted contact
 };
 
 struct colliwk
@@ -951,7 +951,7 @@ struct colliwk
 	task* mytask;
 	__int16 my_num;
 	__int16 hit_num;
-	colliwk* hit_cwp;
+	colliwk* hit_cwp; // Last accepted contact, even when hit_info is full.
 };
 
 struct ChaoCharacterBond
