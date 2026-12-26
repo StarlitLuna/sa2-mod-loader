@@ -42,7 +42,7 @@ struct ChaoUnknownE;
 struct ChaoDebugData1;
 struct UnknownData2;
 struct ChaoData1;
-struct ObjUnknownA;
+struct PlayerPlatformMotion;
 struct ObjUnknownB;
 struct ObjectMaster;
 struct task;
@@ -111,11 +111,11 @@ struct ObjectMaster
 	ObjectFuncPtr DisplaySub_Delayed2;
 	ObjectFuncPtr DisplaySub_Delayed3;
 	ObjectFuncPtr DisplaySub_Delayed4;
-	void *field_2C;
+	ObjectFuncPtr DisplaySub_Prepass;
 	SETObjectData *SETData;
 	Data1Ptr Data1;
 	UnknownData2 *EntityData2;
-	ObjUnknownA *UnknownA_ptr;
+	PlayerPlatformMotion* PlatformMotion; // Points to a two-element array indexed by player when LoadObj_PlatformMotion is set.
 	Data2Ptr Data2;
 	char *Name;
 	char *NameAgain;
@@ -135,11 +135,11 @@ struct task
 	TaskFuncPtr dispDelayed2;
 	TaskFuncPtr dispDelayed3;
 	TaskFuncPtr dispDelayed4;
-	void* field_2C;
+	TaskFuncPtr dispPrepass;
 	OBJ_CONDITION* ocp;
 	taskwkPtr Data1;
 	UnknownData2* EntityData2;
-	ObjUnknownA* UnknownA_ptr;
+	PlayerPlatformMotion* PlatformMotion; // Points to a two-element array indexed by player when LoadObj_PlatformMotion is set.
 	motionwkPtr anywk;
 	char* Name;
 	char* NameAgain;
@@ -567,22 +567,13 @@ struct UnknownData2
 	UnknownData2_B WeirdStructures[12];
 };
 
-struct ObjUnknownA
+// Controls how a player moves and rotates with the platform they stand on.
+struct PlayerPlatformMotion
 {
-	int field_0;
-	int field_4;
-	int field_8;
-	int field_C;
-	int field_10;
-	int field_14;
-	int field_18;
-	int field_1C;
-	int field_20;
-	float field_24;
-	float field_28;
-	float field_2C;
-	int field_30;
-	int field_34;
+	// Lets the platform adjust the player's position before applying its movement and rotation.
+	void (__cdecl* callback)(ObjectMaster* player, EntityData1* entity, PlayerPlatformMotion* motion);
+	Rotation rotationDelta;
+	NJS_VECTOR displacement;
 };
 
 struct ObjUnknownB

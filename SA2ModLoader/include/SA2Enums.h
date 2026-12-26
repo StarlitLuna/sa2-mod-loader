@@ -272,7 +272,7 @@ enum LoadObj : __int8
 {
 	LoadObj_Data2 = 0x1,
 	LoadObj_Data1 = 0x2,
-	LoadObj_UnknownA = 0x4,
+	LoadObj_PlatformMotion = 0x4,
 	LoadObj_UnknownB = 0x8,
 };
 
