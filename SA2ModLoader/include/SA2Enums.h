@@ -1331,6 +1331,14 @@ enum SA2BLobbyUnlocks
 	SA2BLobbyUnlocks_Unknown_D = 0x80,
 };
 
+enum class HeadTrackingMode : Sint8
+{
+	Automatic = 0,
+	Object = 1,
+	Position = 2,
+	Angles = 3
+};
+
 enum Actions
 {
 	Action_None,

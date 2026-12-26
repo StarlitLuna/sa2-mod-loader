@@ -421,7 +421,7 @@ int __cdecl LoadStartPosition_ri(int playerNum, NJS_VECTOR* position, Rotation* 
 		StartPosition* v5;
 		if (v4)
 		{
-			auto iter = StartPositions.find(v4->CharID);
+			auto iter = StartPositions.find(v4->BaseCharID);
 			if (iter == StartPositions.cend())
 				return 1;
 			auto iter2 = iter->second.find(CurrentLevel);
@@ -538,7 +538,7 @@ void __cdecl Load2PIntroPos_ri(int playerNum)
 		CharObj2Base* v3 = MainCharObj2[playerNum];
 		if (v3)
 		{
-			auto iter = _2PIntroPositions.find(v3->CharID);
+			auto iter = _2PIntroPositions.find(v3->BaseCharID);
 			if (iter != _2PIntroPositions.cend())
 			{
 				auto iter2 = iter->second.find(CurrentLevel);
@@ -653,7 +653,7 @@ void __cdecl LoadEndPosition_ri(int playerNum)
 		v4 = v2->Data1.Entity;
 		if (v3)
 		{
-			auto iter = EndPositions.find(v3->CharID);
+			auto iter = EndPositions.find(v3->BaseCharID);
 			if (iter != EndPositions.cend())
 			{
 				auto iter2 = iter->second.find(CurrentLevel);
@@ -680,7 +680,7 @@ void __cdecl LoadEndPosition_ri(int playerNum)
 					v7->z = v9->z;
 					v10 = v4->Position.y - 10;
 					MainCharObj2[v1]->SurfaceInfo.BottomSurfaceDist = v10;
-					MainCharObj2[v1]->SomeVectors[0].x = 0;
+					MainCharObj2[v1]->HeadTracking.Mode = HeadTrackingMode::Automatic;
 					goto LABEL_27;
 				}
 			}
@@ -809,7 +809,7 @@ LABEL_13:
 	v10->z = v9->z;
 	v11 = v4->Position.y - 10;
 	MainCharObj2[v1]->SurfaceInfo.BottomSurfaceDist = v11;
-	MainCharObj2[v1]->SomeVectors[0].x = 0;
+	MainCharObj2[v1]->HeadTracking.Mode = HeadTrackingMode::Automatic;
 	sub_46DC70(v1, &v4->Position, 0);
 	v4->Collision->CollisionArray->push |= 0x70u;
 	MainCharObj2[v1]->CurrentSurfaceFlags = (SurfaceFlags)0;

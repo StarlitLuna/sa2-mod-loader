@@ -30,6 +30,7 @@ struct colliwk;
 struct struct_0;
 struct AnimationIndex;
 struct AnimationInfo;
+struct MiniEventAssets;
 struct CollisionData;
 struct CCL_INFO;
 struct CharObj2Base;
@@ -149,7 +150,7 @@ struct task
 struct SETObjectData
 {
 	uint8_t LoadCount;
-	char field_1;
+	uint8_t UserFlag;
 	__int16 Flags;
 	ObjectMaster *Object;
 	SETEntry *SETEntry;
@@ -776,33 +777,64 @@ struct csts
 	NJS_POINT3 anaspdv;
 };
 
+// PResetAccelerationAir selects from up to 15 entries in the player's MovementBuffer
+struct PlayerMovementTarget
+{
+	NJS_VECTOR Position;
+	float Radius;
+	float Priority; // negative values block steering assist
+	float HorizontalDistance;
+	Angle YawDelta;
+	Angle Yaw;
+};
+
+template<typename T>
+struct PlayerHeadTracking
+{
+	HeadTrackingMode Mode;
+	char Padding[3];
+	Sint32 Timer;
+	Uint8 Unused08[4];
+	Angle Yaw;
+	Angle Pitch;
+	NJS_POINT3 PositionOrOffset;
+	Uint8 Unused20[12];
+	T* Target;
+};
+
 // Player-specific data, common base for all characters.
 struct CharObj2Base
 {
-	char PlayerNum;
-	char CharID;
-	char Costume;
-	char CharID2;
-	char ActionWindowItems[8];
-	char ActionWindowItemCount;
-	char field_D[3];
-	__int16 Powerups;
-	__int16 field_12;
+	Sint8 PlayerNum;
+	Sint8 BaseCharID;
+	Sint8 Costume;
+	Sint8 CharID;
+	Sint8 ActionWindowItems[8];
+	Sint8 ActionWindowItemCount;
+	Sint8 ActionWindowOfferedID;
+	Sint8 ActionWindowSelectedID;
+	char Padding0F;
+	Uint16 Powerups;
+	__int16 HoverFrames;
 	__int16 DisableControlTimer;
 	__int16 UnderwaterTime;
-	__int16 IdleTime;
+	__int16 ActionTimer;
 	__int16 ConfuseTime;
-	char gap1C[8];
+	__int16 StatusBeforeCollision;
+	__int16 MovementTargetCount;
+	__int16 PathEntrySegmentIndex;
+	char Padding[2];
 	int Upgrades;
 	int NextActionAnimationID;
 	Angle TiltAngle;
 	float PathDist;
-	float Up;
-	char field_38[8];
-	float SomeMultiplier;
+	float FloorUpDotProduct;
+	float FrictionLimitDelta;
+	float MovementControl;
+	float SurfaceFrictionScale;
 	float StoredSpeed;
 	float MechHP;
-	NJS_POINT3 Eff;
+	NJS_POINT3 ExtraDisplacement;
 	NJS_POINT3 Acceleration;
 	NJS_VECTOR Speed;
 	NJS_POINT3 WallNormal;
@@ -811,71 +843,81 @@ struct CharObj2Base
 	SurfaceFlags PreviousSurfaceFlags;
 	csts* DynColInfo;
 	ObjectMaster* HeldObject;
-	char gap98[4];
+	ObjectMaster* PendingPickup;
 	ObjectMaster* HoldTarget;
 	ObjectMaster* CurrentDyncolTask;
-	int field_A4;
-	char gapA8[12];
-	void* MovementBuffer;
+	ObjectMaster* StandingOnObject;
+	ObjectMaster* FacingTarget;
+	Uint32 UnusedAC;
+	NJS_OBJECT* PreviousGroundModel;
+	PlayerMovementTarget* MovementBuffer;
 	LoopHead* PathData;
-	NJS_MOTION** Animation;
+	MiniEventAssets* MiniEvent;
 	PhysicsData PhysData;
-	NJS_VECTOR SomeVectors[4];
+	PlayerHeadTracking<ObjectMaster> HeadTracking;
 	CharAnimInfo AnimInfo;
 	CharSurfaceInfo SurfaceInfo;
 };
 
 struct playerwk
 {
-	char PlayerNum;
-	char CharID;
-	char Costume;
-	char CharID2;
-	char ActionWindowItems[8];
-	char ActionWindowItemCount;
-	char field_D[3];
-	__int16 Powerups;
-	__int16 field_12;
+	Sint8 PlayerNum;
+	Sint8 BaseCharID;
+	Sint8 Costume;
+	Sint8 CharID;
+	Sint8 ActionWindowItems[8];
+	Sint8 ActionWindowItemCount;
+	Sint8 ActionWindowOfferedID;
+	Sint8 ActionWindowSelectedID;
+	char Padding0F;
+	Uint16 Powerups;
+	__int16 HoverFrames;
 	__int16 DisableControlTimer;
 	__int16 UnderwaterTime;
-	__int16 IdleTime;
+	__int16 ActionTimer;
 	__int16 ConfuseTime;
-	char gap1C[8];
+	__int16 StatusBeforeCollision;
+	__int16 MovementTargetCount;
+	__int16 PathEntrySegmentIndex;
+	char Padding[2];
 	int Upgrades;
 	int NextActionAnimationID;
 	Angle TiltAngle;
 	float PathDist;
-	float Up;
-	char field_38[8];
-	float SomeMultiplier;
+	float FloorUpDotProduct;
+	float FrictionLimitDelta;
+	float MovementControl;
+	float SurfaceFrictionScale;
 	float StoredSpeed;
 	float MechHP;
-	NJS_POINT3 eff;
+	NJS_POINT3 ExtraDisplacement;
 	NJS_POINT3 acc;
 	NJS_VECTOR spd;
 	NJS_POINT3 wall_normal;
 	NJS_POINT3 floor_normal;
 	SurfaceFlags CurrentSurfaceFlags;
 	SurfaceFlags PreviousSurfaceFlags;
-	csts* cstsp; //dyncol info
-	task* htp;
-	char gap98[4];
+	csts* DynColInfo;
+	task* HeldObject;
+	task* PendingPickup;
 	task* HoldTarget;
 	task* CurrentDyncolTask;
-	int field_A4;
-	char gapA8[12];
-	void* MovementBuffer;
+	task* StandingOnObject;
+	task* FacingTarget;
+	Uint32 UnusedAC;
+	NJS_OBJECT* PreviousGroundModel;
+	PlayerMovementTarget* MovementBuffer;
 	LoopHead* PathData;
-	NJS_MOTION** Animation;
-	player_parameter p;
-	NJS_VECTOR SomeVectors[4];
-	mtnjvwk mj;
+	MiniEventAssets* MiniEvent;
+	player_parameter PhysData;
+	PlayerHeadTracking<task> HeadTracking;
+	mtnjvwk AnimInfo;
 	shadowwk shadow;
 };
 
 struct SETEntry
 {
-	__int16 ID;
+	unsigned __int16 ID;
 	__int16 XRot;
 	__int16 YRot;
 	__int16 ZRot;
@@ -1620,6 +1662,12 @@ struct DeathZone
 {
 	uint32_t Flags;
 	NJS_OBJECT *Model;
+};
+
+struct CrazyGadgetKillPlane
+{
+	NJS_OBJECT* Model;
+	uint8_t Unused[0x18];
 };
 
 struct AnalogThing
@@ -3239,6 +3287,12 @@ struct RenderInfo
 	NJS_TEXLIST* CurrentTexlist;
 	int unknown5;
 	int CurrentTexid;
+};
+
+struct alignas(NJS_OBJECT) DynColModelSlot
+{
+	NJS_OBJECT Object;
+	Float RotationW; // Fourth rotation component alongside X, Y and Z when Object.evalflags & 0x400.
 };
 
 struct DynColInfo

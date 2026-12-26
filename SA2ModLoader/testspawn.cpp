@@ -181,7 +181,7 @@ static void LifeIconTexStuff()
 	if (MainCharObj2[0] == nullptr)
 		return;
 
-	if (MainCharObj2[0]->CharID2 == Characters_SuperSonic || MainCharObj2[0]->CharID2 == Characters_DarkChaoWalker)
+	if (MainCharObj2[0]->CharID == Characters_SuperSonic || MainCharObj2[0]->CharID == Characters_DarkChaoWalker)
 		return;
 
 	LifeIconTex_t.Original();

@@ -101,7 +101,7 @@ static wstring GetCharName()
 {
 	if (GameState > 0)
 	{
-		uint8_t charID = MainCharObj2[0] ? MainCharObj2[0]->CharID2 : CurrentCharacter;
+		uint8_t charID = MainCharObj2[0] ? MainCharObj2[0]->CharID : CurrentCharacter;
 		auto it = char_map.find(charID);
 
 		if (it != char_map.cend())
@@ -219,8 +219,8 @@ static void CreateExtraInfoFile(wstring curCrashFolder, wstring timeStr, string 
 			if (pwp)
 			{
 				outfile << "Player ID: " << static_cast<int>(pwp->PlayerNum) << std::endl;
+				outfile << "Base Char ID: " << static_cast<int>(pwp->BaseCharID) << std::endl;
 				outfile << "Char ID: " << static_cast<int>(pwp->CharID) << std::endl;
-				outfile << "Char ID2: " << static_cast<int>(pwp->CharID2) << std::endl;
 				outfile << "Is in Super Form: " << ((pwp->Upgrades & Upgrades_SuperSonic) ? "Yes" : "No") << std::endl;
 				outfile << "Anim: " << pwp->AnimInfo.Current << std::endl;
 				outfile << "Frame: " << pwp->AnimInfo.nframe << std::endl;

@@ -56,6 +56,7 @@ DataArray(DeathZone, CrazyGadget_DeathZones, 0x9C8178, 9);
 DataArray(LightData, CrazyGadget_DefaultLights, 0x9C81C8, 2);
 DataPointer(LevelHeader, CrazyGadgetHeader, 0x9C8208);
 DataArray(ChunkMapColor, CrazyGadget_ChunkColors, 0x9C8220, 13);
+DataArray(CrazyGadgetKillPlane, CrazyGadget_KillPlanes, 0x9CA8A8, 38);
 DataPointer(AnimationIndex, WeaponsBedCharAnims, 0x9CBEC8);
 DataPointer(DeathZone, WeaponsBed_DeathZone, 0x9ED904);
 DataArray(LightData, WeaponsBed_DefaultLights, 0x9ED950, 2);
@@ -616,6 +617,7 @@ DataPointer(char*, DemoStringSuffix, 0x194086C);
 DataPointer(NJS_TEXLIST *, LastTexList, 0x1942070);
 DataPointer(LevelHeader *, CurrentLevelHeader, 0x19420FC);
 DataPointer(int, MiniEventID, 0x1945718);
+DataPointer(Uint8*, DynColModelUsage, 0x19459D0);
 DataPointer(Sint16, MobileColList_Count, 0x19459D4); // The number of object dynamic collision entries.
 DataPointer(LandTable *, CurrentLandTable, 0x19459DC);
 DataPointer(Uint16, LandDisplayEntries_Count, 0x1945A00); // The number of LandDisplayEntries.
@@ -779,6 +781,7 @@ DataPointer(int, LandTableSA2BModels, 0x1A5A2D8);
 DataPointer(DynColInfo*, LandColList, 0x1A5A2DC); // Contains dynamic collision entries for landtables, filled by ListGroundForCollision.
 DataPointer(DynColInfo*, MobileColList, 0x1A5A2E0); // Contains dynamic collision entries for objects, filled by DynCol_Add.
 DataPointer(COL**, LandDisplayEntries, 0x1A5A2E4); // Landtable entries to draw, filled by ListGroundForDrawing.
+DataPointer(DynColModelSlot*, DynColModelPool, 0x1A5A300); // 256 slots owned by the land manager.
 DataPointer(ObjectMaster *, SetObject_ptr, 0x1A5A340);
 DataPointer(FogData **, FogDataPtrPtr, 0x1A5A34C);
 DataPointer(sp_info*, sp_table, 0x1A5A3B4); // Currently loaded particles, linked list
