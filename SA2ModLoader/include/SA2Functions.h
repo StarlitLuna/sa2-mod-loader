@@ -209,7 +209,6 @@ FunctionPointer(signed int, LoadSetObject, (ObjectListHead* list, void* setfile)
 FunctionPointer(int, DeleteSetObject, (), 0x487F00);
 ObjectFunc(SetObject_Delete, 0x487F20);
 ObjectFunc(SetObject_Main, 0x487F60);
-FunctionPointer(int, ByteswapSETFile, (), 0x487FC0);
 VoidFunc(ReadSET_2P, 0x4883D0); // Loads SET objects around P1 & P2.
 VoidFunc(ReadSET_1P, 0x488630); // Loads SET objects around P1.
 VoidFunc(CountPerfectRings, 0x4890E0); // Counts the amount of rings in the SET.
@@ -386,7 +385,6 @@ VoidFunc(LoadFinalChaseCharAnims, 0x4E8710);
 ObjectFunc(ManGCylExecutor_Delete, 0x4E9490);
 FunctionPointer(int, ResetArbitraryGravity, (int), 0x4E94B0);
 ObjectFunc(ManGCylExecutor_Main, 0x4E9510);
-FunctionPointer(int, ManGCylExecutor_Load, (), 0x4E9570);
 FunctionPointer(void, InitSplitscreen, (int num), 0x4EB2B0);
 VoidFunc(CameraSetGlobalLocation, 0x4EB650); // Set CameraPos, CameraAng, CameraDir, CameraTgt and CameraSpd with information from current camera
 VoidFunc(RunCameraShake, 0x4EB6E0); // Run current camera shake
@@ -3036,6 +3034,18 @@ static inline ObjectMaster* GetCollidingPlayer(ObjectMaster* obj)
 	return result;
 }
 
+// void __usercall ByteswapSETFile(void* setfile@<eax>)
+static const void* const ByteswapSETFilePtr = (void*)0x487FC0;
+static inline void ByteswapSETFile(void* setfile)
+{
+	// The game retains this SET buffer and may swap entries in place, null clears.
+	__asm
+	{
+		mov eax, [setfile]
+		call ByteswapSETFilePtr
+	}
+}
+
 //bool __usercall SETDistanceCheckThing2P@<eax>(NJS_VECTOR *from@<eax>, NJS_VECTOR *p2pos@<ecx>, float x, float y, float z, float dist)
 static const void* const SETDistanceCheckThing2PPtr = (void*)0x4881F0;
 static inline bool SETDistanceCheckThing2P(NJS_VECTOR* from, NJS_VECTOR* p2pos, float x, float y, float z, float dist)
@@ -3241,6 +3251,18 @@ static inline void FreeMovement_Super(CharObj2Base* a1, EntityData1* a2)
 		mov edi, [a2]
 		mov eax, [a1]
 		call FreeMovement_SuperPtr
+	}
+}
+
+// void __usercall ManGCylExecutor_Load(int playerNum@<ebx>)
+static const void* const ManGCylExecutor_LoadPtr = (void*)0x4E9570;
+static inline void ManGCylExecutor_Load(int playerNum)
+{
+	// The game indexes ManGCylExecutor_ptr directly.
+	__asm
+	{
+		mov ebx, [playerNum]
+		call ManGCylExecutor_LoadPtr
 	}
 }
 
