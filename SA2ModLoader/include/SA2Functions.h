@@ -1450,7 +1450,7 @@ FunctionPointer(void, LoadWaterManager, (ObjectMaster* waterPtr), 0x56B040);
 VoidFunc(Chao_OOBLimit, 0x52B200);
 VoidFunc(LoadSplashTextures, 0x6EDE40);
 FunctionPointer(void, GetCharacterSurfaceInfo, (NJS_VECTOR* position, CharSurfaceInfo* surface), 0x494DF0);
-FunctionPointer(BOOL, PResetAccelerationAir, (EntityData2* a1, EntityData1* a2, CharObj2Base* a3), 0x46E630);
+FunctionPointer(BOOL, PResetAccelerationAir, (EntityData1* data1, EntityData2* data2, CharObj2Base* co2), 0x46E630);
 FunctionPointer(void, PGetAcceleration, (EntityData1* data1, EntityData2* data2, CharObj2Base* co2), 0x45B610);
 VoidFunc(InitCharacterSound, 0x438B00);
 FunctionPointer(void, SetFogParamAndColor_, (int a2, float a3, float a4, int argC), 0x420510);
