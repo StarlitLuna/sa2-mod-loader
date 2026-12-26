@@ -50,7 +50,7 @@ ThiscallFunctionPointer(int, LoadMLT, (const char* name), 0x435880); // Loads cs
 FunctionPointer(void, LoadMPB, (const char* name), 0x435C00); // Loads a 3.csb file in "resource/gd_PC/MPB"
 VoidFunc(FreeSoundQueue, 0x435F10);
 VoidFunc(ResetSoundSystem, 0x435F80);
-FunctionPointer(int, Menu_Unknown_13, (), 0x436040);
+VoidFunc(ResumeGameAudio, 0x436040);
 ObjectFunc(VibTask_Delete, 0x438C90);
 ObjectFunc(VibTask_Main, 0x438D30);
 FunctionPointer(int, VibTask_Load, (char, char, char, int, int), 0x438DC0);
