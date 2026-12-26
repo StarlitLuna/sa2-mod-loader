@@ -135,7 +135,7 @@ ObjectFunc(CardCloseOperationExec, 0x4566F0);
 ObjectFunc(WriteTaskWithWaiting, 0x456820);
 FunctionPointer(signed int, miniEventExec_Load, (), 0x457210);
 ObjectFunc(miniEventExec, 0x4579E0);
-FastcallFunctionPointer(int, miniEventExec_Dest, (int a1), 0x457A20);
+ObjectFunc(miniEventExec_Dest, 0x457A20);
 FunctionPointer(signed int, PlayMiniEventVoice, (int VoiceDataID), 0x457D20);
 FunctionPointer(NJS_MOTION*, ReadMiniEventFileData, (MiniEventAssets* a1), 0x457EB0);
 FunctionPointer(char, ReadMiniEventEffectFile, (MiniEventEffectFile* a1), 0x4583E0);
@@ -1265,7 +1265,8 @@ FunctionPointer(void, LoadMechTails, (int playerNum), 0x740EB0);
 FunctionPointer(void, LoadChaoWalker, (int playerNum), 0x741110);
 FunctionPointer(void, LoadDarkChaoWalker, (int playerNum), 0x7412F0);
 ObjectFunc(MechEggman_Main, 0x741530);
-FunctionPointer(void, MechEggman_RunActions, (EntityData1* data, signed int a3, MechEggmanCharObj2* co2, int a2), 0x742C10);
+// MechEggman_Main passes the same mech pointer for co2 and mech.
+FunctionPointer(void, MechEggman_RunActions, (EntityData1* data1, EntityData2* data2, MechEggmanCharObj2* co2, MechEggmanCharObj2* mech), 0x742C10);
 ObjectFunc(MechEggman_Delete, 0x743E90);
 FunctionPointer(void, MechEggmanDrawCallBack, (NJS_OBJECT* obj), 0x744020);
 ObjectFunc(MechEggman_Display, 0x7444F0);
