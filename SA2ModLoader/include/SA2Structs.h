@@ -688,47 +688,37 @@ struct CharAnimInfo
 	__int16 mtnmode;
 	__int16 Next;
 	__int16 Current;
-	__int16 Animation3;
-	__int16 field_8;
+	__int16 Previous;
+	__int16 QueuedAnimation;
 	__int16 acttimer;
-	__int16 field_C;
-	char field_E;
-	char field_F;
+	Uint16 Flags;
+	char Padding[2];
 	float nframe;
-	float field_14;
-	float field_18;
-	char field_1C;
-	char field_1D;
-	char field_1E;
-	char field_1F;
-	char field_20;
-	char field_21;
-	char field_22;
-	char field_23;
+	float PreviousFrame;
+	float TransitionFrame;
+	float* SpeedXPtr;
+	float* StoredSpeedPtr;
 	AnimationInfo *Animations;
-	NJS_MOTION *Motion;
+	NJS_MOTION *BlendMotion;
 };
 
 struct mtnjvwk
 {
 	__int16 mtnmode;
-	unsigned __int16 reqaction;
-	unsigned __int16 field_19;
-	unsigned __int16 action;
-	unsigned __int16 lastaction;
-	unsigned __int16 nextaction;
-	unsigned __int16 acttimer;
-	__int16 flag;
+	__int16 reqaction;
+	__int16 action;
+	__int16 lastaction;
+	__int16 nextaction;
+	__int16 acttimer;
+	Uint16 flag;
+	char Padding[2];
 	float nframe;
-	float start_frame;
-	float* spdp;
-	float* workp;
-	char field_20;
-	char field_21;
-	char field_22;
-	char field_23;
+	float PreviousFrame;
+	float TransitionFrame;
+	float* SpeedXPtr;
+	float* StoredSpeedPtr;
 	AnimationInfo* plactptr;
-	NJS_MOTION* actwkptr;
+	NJS_MOTION* BlendMotion;
 };
 
 struct shadowwk
@@ -1866,34 +1856,105 @@ struct MechEggmanCharObj2
 	AnimationIndex *MotionList;
 };
 
+#pragma pack(push, 4)
+struct SA2String
+{
+	uint8_t Padding[4];
+	// Strings with capacity below 16 are stored inline.
+	union
+	{
+		char Inline[16];
+		char* Pointer;
+	} String;
+	uint32_t Length;
+	uint32_t Capacity;
+};
+
+struct SA2Texture
+{
+	const struct SA2TextureVTable* VTable;
+	int32_t ResourceType;
+	int32_t ResourcePool;
+	void* NativeResource;
+	uint32_t ResourceMask;
+	struct SA2String Name;
+	struct SA2String Path;
+	int32_t TextureType;
+	int32_t SizeInBytes;
+	uint32_t Flags;
+	int32_t Width;
+	int32_t Height;
+	int32_t Depth;
+	int32_t Format;
+	int32_t Usage;
+	int32_t MipmapLevelCount;
+	uint8_t IsLocked;
+	uint8_t Padding71[3];
+};
+#pragma pack(pop)
+
 struct TailsCharObj2
 {
 	CharObj2Base base;
-	char field_1BC[40];
+	float ScaledRadius;
+	CharSurfaceInfo ForwardSurfaceInfo;
+	Uint8 Unused1E4[4];
 	NJS_POINT3 righthand_pos;
 	NJS_POINT3 lefthand_pos;
 	NJS_POINT3 rightfoot_pos;
 	NJS_POINT3 leftfoot_pos;
 	NJS_POINT3 head0_pos;
 	NJS_POINT3 head1_pos;
-	NJS_POINT3 head2_pos;
+	NJS_POINT3 root2_pos;
 	NJS_POINT3 tailnode_pos;
-	char field_2BC[36];
-	NJS_POINT3 righthand_vec0;
-	NJS_POINT3 lefthand_vec0;
-	NJS_POINT3 righthand_vec1;
-	NJS_POINT3 lefthand_vec1;
-	NJS_POINT3 rightfoot_vec;
-	NJS_POINT3 leftfoot_vec;
-	NJS_POINT3 head0_vec;
-	NJS_POINT3 head1_vec;
-	NJS_POINT3 head2_vec;
-	NJS_POINT3 tailnode_vec;
-	char field_3BC[204];
+	NJS_POINT3 attachment8_pos;
+	NJS_POINT3 attachment9_pos;
+	Uint8 Unused260[0xC];
+	NJS_VECTOR righthand_vec0;
+	NJS_VECTOR lefthand_vec0;
+	NJS_VECTOR righthand_vec1;
+	NJS_VECTOR lefthand_vec1;
+	NJS_VECTOR rightfoot_vec;
+	NJS_VECTOR leftfoot_vec;
+	NJS_VECTOR head0_vec;
+	NJS_VECTOR head1_vec;
+	NJS_VECTOR root2_vec;
+	NJS_VECTOR tailnode_vec;
+	Uint8 Unused2E4[0x24];
+	SA2Texture* ShadowSamplerTexture;
+	Uint32 ShadowAddressU;
+	Uint32 ShadowAddressV;
+	Uint32 ShadowMinFilter;
+	Uint32 ShadowMagFilter;
+	Uint32 Unused31C;
+	int ShadowBindingIndex;
+	Uint8 Unused324[4];
+	SA2Texture* ShadowRenderTarget;
+	float ShadowMatrix[3][4];
+	Uint8 FlightActive;
+	Uint8 Unused35D;
+	Uint8 TailFlags;
+	Uint8 DisplayFlags;
+	Uint16 BallFrames;
+	__int16 BoundEscapeCounter;
+	float LandingValue;
+	Angle TailSpinSpeed;
+	Angle TailSpinAngle;
+	Angle TailTiltAngle;
+	Angle FlightTiltX;
+	Uint8 Unused378[4];
+	Angle FlightTiltZ;
+	NJS_POINT3 PreviousPosition;
+	NJS_POINT3 TailSwipeCenter1;
+	NJS_POINT3 TailSwipeCenter2;
+	Angle PreviousYaw;
+	JiggleInfo* TailJiggle1;
+	JiggleInfo* TailJiggle2;
 	NJS_TEXLIST* TextureList;
 	ModelIndex* ModelList;
 	AnimationIndex* MotionList;
-	char field_4BC[36];
+	CharSurfaceInfo TailSurfaceInfo;
+	Uint8 Unused3DC[4];
 };
 
 struct SuperSonicCharObj2
